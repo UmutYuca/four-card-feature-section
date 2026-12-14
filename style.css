@@ -103,3 +103,70 @@ body {
 .calculator {
     border-color: var(--blue);
 }
+
+@media (min-width: 48em) {
+    body {
+        display: grid;
+        place-items: center;
+    }
+
+    .container {
+        width: calc(100% - 3rem);
+        max-width: 64rem;
+    }
+
+    .head-area {
+        max-width: 32rem;
+        margin-inline: auto;
+    }
+
+    .head-area h1 {
+        font-size: 1.75rem;
+    }
+
+    .cards-area {
+        display: grid;
+        grid-template-areas:
+        ". super super ."
+        "team team karma karma"
+        ". calc calc .";
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .supervisor {
+        grid-area: super;
+    }
+    .team-builder {
+        grid-area: team;
+    }
+    .karma {
+        grid-area: karma;
+    }
+    .calculator {
+        grid-area: calc;
+    }
+}
+
+@media (min-width: 70em) {
+    .container {
+        max-width: 69.375rem;
+    }
+
+    .head-area h1 {
+        font-size: 2rem;
+    }
+
+    .cards-area {
+        grid-template-areas:
+        "super team calc"
+        "super karma calc";
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .supervisor {
+        align-self: center;
+    }
+    .calculator {
+        align-self: center;
+    }
+}
